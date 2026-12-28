@@ -1,8 +1,8 @@
 ---
 name: lawrence-feishu-onboarding
-description: "【飞书渠道引导与能力介绍必调】用户在飞书（普通群/话题群/私聊）问怎么用、新手指南、传文件、语音/数据安全/要等多久、法律数据库或MCP怎么用与给来源(Source)、有哪些王牌能力、加装定制能力、定时提醒与记忆、渠道商10分钟演示剧本、画某行业飞书示范图，或回复1/2/3试跑时，必须先加载本技能读对应 references/*.md 并走脚本发带图回复。严禁跳过本技能凭原始工具列表裸答（防漏图与泄露底层数据源名/内部代号）。Trigger on: 怎么用、新手指南、新人入群、欢迎新人、介绍一下自己、怎么发文件、收不到文件、话题群、语音、数据安全、法律数据库、MCP、怎么给来源、Source、溯源、王牌能力、有什么功能、能做什么、怎么装技能、定制技能、定时任务、长期记忆、演示剧本、怎么带客户演示、画一张示范图."
+description: "【飞书渠道引导与能力介绍必调】用户在飞书（普通群/话题群/私聊）问怎么用、新手指南、传文件、语音/数据安全/要等多久、法律数据库或MCP怎么用与给来源(Source)、有哪些王牌能力、加装定制能力、定时提醒与记忆、渠道商10分钟演示剧本、机器人加不进外部群怎么开对外共享权限、画某行业飞书示范图，或回复1/2/3试跑时，必须先加载本技能读对应 references/*.md 并走脚本发带图回复。严禁跳过本技能凭原始工具列表裸答（防漏图与泄露底层数据源名/内部代号）。Trigger on: 怎么用、新手指南、新人入群、欢迎新人、介绍一下自己、怎么发文件、收不到文件、话题群、语音、数据安全、法律数据库、MCP、怎么给来源、Source、溯源、王牌能力、有什么功能、能做什么、怎么装技能、定制技能、定时任务、长期记忆、演示剧本、怎么带客户演示、外部群加不了、对外共享、画一张示范图."
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 ---
 
 # Lawrence 飞书渠道引导与能力介绍（v3.0）
@@ -31,7 +31,7 @@ metadata:
 | **王牌能力 / 能做什么** | **`references/key-skills-showcase.md`**（老板头牌前置） | `03-word-redline-deliverable.png` | MD 图文直发 |
 | **安全/语音/等待/定时记忆/话题群** | **`references/channel-capabilities-deep-dive.md`** | `02-topic-vs-p2p.png` | MD 图文直发 |
 | **查能力 / 装能力 / 定制** | **`references/skill-ecosystem-guide.md`** | `01-file-reply-gesture.png` | MD 图文直发 |
-| **渠道商 10 分钟演示剧本** | **`references/channel-demo-playbook.md`** | `03-word-redline-deliverable.png` | MD 图文直发 |
+| **渠道演示 / 外部群加机器人权限** | **`references/channel-demo-playbook.md`** | `03-word-redline-deliverable.png` | MD 图文直发 |
 | **未覆盖细分行业画示范图** | 查 `render_feishu_mock.py --schema` | `/tmp/lawrence-onboarding/custom.png` | 现场拼图 → MD |
 | **简短打招呼且刚引导过** | 无 | 无 | 1 句轻回复 |
 
