@@ -1,0 +1,11 @@
+{
+  "delivery_mode": "dual",
+  "feishu_bot": {
+    "webhook_url": "",
+    "sign_secret": ""
+  },
+  "feishu_bitable": {
+    "webhook_url": "",
+    "bearer_token": ""
+  }
+}
