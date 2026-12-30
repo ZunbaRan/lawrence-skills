@@ -547,7 +547,8 @@ def render_word_redline(spec: dict[str, Any]) -> str:
     parts = []
     if spec.get("top_chat"):
         tc = spec["top_chat"]
-        parts.append('<div class="sec-kicker"><span class="ann-dot">1</span><span>飞书收到独立 Word 附件气泡，点开即可直接审阅</span></div>')
+        top_kicker = html.escape(str(spec.get("top_kicker", "飞书收到独立 Word 附件气泡，点开即可直接审阅")))
+        parts.append(f'<div class="sec-kicker"><span class="ann-dot">1</span><span>{top_kicker}</span></div>')
         parts.append('<div class="feishu-win">')
         parts.append(render_feishu_header(tc.get("chat_header") or {"name": "企业法务协作示范群", "members": 3, "bots": 1}, mode="group"))
         parts.append('<div class="chat-stream">')
@@ -597,7 +598,14 @@ def render_word_redline(spec: dict[str, Any]) -> str:
             '</div>'
         )
 
-    parts.append('<div class="sec-kicker" style="margin-top:16px;"><span class="ann-dot">2</span><span>在 Microsoft Word 打开后的真实修订痕迹（红删蓝增）与右侧批注</span></div>')
+    doc_kicker = html.escape(str(spec.get("doc_kicker", "在 Microsoft Word 打开后的真实修订痕迹（红删蓝增）与右侧批注")))
+    edit_cnt = sum(1 for cl in doc.get("clauses", []) for sg in cl.get("segments", []) if sg.get("t") in ("del", "ins"))
+    cm_cnt = len(doc.get("comments", []))
+    default_stat = f"共 {edit_cnt} 处修改 · {cm_cnt} 条批注" if (edit_cnt or cm_cnt) else "修订记录"
+    ribbon_stat = html.escape(str(doc.get("stat", default_stat)))
+    cm_pane_title = html.escape(str(doc.get("comments_title", "批注")))
+
+    parts.append(f'<div class="sec-kicker" style="margin-top:16px;"><span class="ann-dot">2</span><span>{doc_kicker}</span></div>')
     parts.append(
         '<div class="word-win">'
         '<div class="word-top">'
@@ -612,11 +620,11 @@ def render_word_redline(spec: dict[str, Any]) -> str:
         '<span class="wt-chip wt-on">修订：开启</span>'
         '<span class="wt-chip">显示：所有标记</span>'
         '<span class="wt-chip">批注：显示</span>'
-        '<span class="wt-stat">共 5 处修订 · 3 条批注</span>'
+        f'<span class="wt-stat">{ribbon_stat}</span>'
         '</div>'
         '<div class="word-desk">'
         f'<div class="word-a4"><div class="wa4-title">{doc_title}</div>{"".join(clauses_html)}</div>'
-        f'<div class="word-cm-pane"><div class="wcp-hdr">批注</div>{"".join(comments_html)}</div>'
+        f'<div class="word-cm-pane"><div class="wcp-hdr">{cm_pane_title}</div>{"".join(comments_html)}</div>'
         '</div>'
         '</div>'
     )
