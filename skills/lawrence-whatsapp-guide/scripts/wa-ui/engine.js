@@ -12,7 +12,7 @@
   const P = new URLSearchParams(location.hash.slice(1));
   // lang=hk 把界面自带的简体文案换成繁体(数据文件里的文字不管,由剧本自己写)
   const HK = {
-    '输入消息': '輸入訊息', '发消息': '傳送訊息', '搜索或开始新聊天': '搜尋或開始新對話',
+    '输入消息': '輸入訊息', '发消息': '訊息', '搜索或开始新聊天': '搜尋或開始新對話',
     '未读': '未讀', '特别关注': '特別關注', '群组': '群組', '所有': '全部',
     '正在输入…': '正在輸入…', '消息和通话通知已关闭。': '訊息和通話通知已關閉。', '开启': '開啟',
     '你': '你',
@@ -26,7 +26,10 @@
   const lang = (P.get('lang') || '').toLowerCase();
   const tr = s => lang === 'en' ? (EN[s] ?? s) : (lang === 'hk' || lang === 'zh-hk' || lang === 'zh-hant' ? (HK[s] ?? s) : s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const fmt = s => esc(s).replace(/@\{([^}]+)\}/g, '<span class="at">@$1</span>').replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  const fmt = s => esc(s)
+    .replace(/@\{([^}]+)\}/g, '<span class="at">@$1</span>')
+    .replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(>「（])_([^_\n]+)_(?=$|[\s.,!?;:)<」）。，])/g, '$1<i>$2</i>');
   const plain = s => s.replace(/@\{([^}]+)\}/g, '@$1').replace(/\*([^*\n]+)\*/g, '$1');
   const use = (id, w, h, cls = '') => `<svg class="${cls}" width="${w}" height="${h}"><use href="#${id}"/></svg>`;
   const avatar = (a, size, cls = 'ava') => !a ? '' : typeof a === 'string'
